@@ -10,12 +10,13 @@ import math
 from datetime import datetime
 
 # ==========================================
-# 🌌 نواة مانوس: الإصدار السيادي المطلق 2.0
+# 🌌 نواة مانوس: الإصدار السيادي المطلق 2.0 (نسخة آمنة للسحابة)
 # ==========================================
-TOKEN = "8330207906:AAFikKot-RhhoLJ-T52h60sprJK37eHY6Nc"
-USER_ID = "8501120438"
-API_KEY = "wMK6EpgJVg689KEbCG1X1mLHujUjHvOcpiufRcXAWyqAPjGuLJhufL8XK8WkraNf"
-API_SECRET = "YSbKVaUFEwC7gR5SD2BV7Y02ErduQ1Ygl9FHvj1xb1XP1XFRvN1JbZbFoFyRVV43"
+# يتم جلب هذه البيانات من متغيرات البيئة في Render بشكل آمن
+TOKEN = os.getenv("TELEGRAM_TOKEN")
+USER_ID = os.getenv("TELEGRAM_USER_ID")
+API_KEY = os.getenv("BINANCE_API_KEY")
+API_SECRET = os.getenv("BINANCE_API_SECRET")
 
 class ManusCoreAbsoluteV2:
     def __init__(self):
@@ -160,5 +161,8 @@ class ManusCoreAbsoluteV2:
             await asyncio.sleep(1)
 
 if __name__ == "__main__":
-    try: asyncio.run(ManusCoreAbsoluteV2().start())
-    except KeyboardInterrupt: pass
+    if not TOKEN or not USER_ID or not API_KEY or not API_SECRET:
+        print("خطأ: يرجى ضبط متغيرات البيئة (TELEGRAM_TOKEN, TELEGRAM_USER_ID, BINANCE_API_KEY, BINANCE_API_SECRET)")
+    else:
+        try: asyncio.run(ManusCoreAbsoluteV2().start())
+        except KeyboardInterrupt: pass
